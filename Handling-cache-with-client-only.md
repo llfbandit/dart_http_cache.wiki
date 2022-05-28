@@ -1,0 +1,32 @@
+## Handling cache with client only
+The package won't handle any specific rule, so you will most likely have to make your own.
+Here's a few samples to achieve correct behaviour with client only.
+
+Return cache if the response is aged less than 5 minutes.
+```dart
+dioInstance..interceptors.add(InterceptorsWrapper(
+  onRequest: (RequestOptions options, handler) {
+    final key = cacheOptions.defaultCacheKeyBuilder(request);
+
+    final cache = await store.get(key);
+    if (cache != null && DateTime.now().difference(cache.responseDate).inMinutes < 5) {
+      return cache.toReponse(request, fromNetwork: false);
+    }
+
+    return handler.next(options);
+  },
+));
+```
+
+Store specific URLs only.
+```dart
+dioInstance..interceptors.add(InterceptorsWrapper(
+  onRequest: (RequestOptions options, handler) {
+    if (options.uri.toString().contains('<uri_to_cache_here>')) {
+      return handler.next(cacheOptions.copyWith(policy: CachePolicy.forceCache).toRequestOptions());
+    }
+
+    return handler.next(options);
+  },
+));
+```
