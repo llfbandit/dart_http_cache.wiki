@@ -2,6 +2,8 @@
 The package won't handle any specific rule, so you will most likely have to make your own.
 Here's a few samples to achieve correct behaviour with client only.
 
+The samples below assume to add an interceptor before `DioCacheInterceptor` to control your own rules.
+
 Return cache if the response is aged less than 5 minutes.
 ```dart
 dioInstance..interceptors.add(InterceptorsWrapper(
