@@ -32,3 +32,27 @@ dioInstance..interceptors.add(InterceptorsWrapper(
   },
 ));
 ```
+
+### maxStale: postponing or not
+```dart
+// Global options
+final options = const CacheOptions(
+  store: MemCacheStore(),
+  policy: CachePolicy.forceCache,
+  maxStale: const Duration(days: 1),
+);
+
+// ...
+
+// Each time, this request will postpone maxStale from current date time + maxStale
+// from global options
+final response = await dio.get('https://www.foo.com');
+
+// ...
+
+// This request will not modify maxStale
+// Response will stale after 1 day and origin server will be called
+final response = await dio.get('https://www.foo.com',
+  options: options.copyWith(maxStale: Nullable(null)).toOptions(),
+);
+```
