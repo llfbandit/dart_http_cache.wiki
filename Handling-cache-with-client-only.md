@@ -12,7 +12,7 @@ dioInstance..interceptors.add(InterceptorsWrapper(
 
     final cache = await store.get(key);
     if (cache != null && DateTime.now().difference(cache.responseDate).inMinutes < 5) {
-      return cache.toReponse(request, fromNetwork: false);
+      return handler.resolve(cache.toResponse(options, fromNetwork: false));
     }
 
     return handler.next(options);
