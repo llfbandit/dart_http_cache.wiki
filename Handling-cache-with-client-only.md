@@ -25,7 +25,9 @@ Store specific URLs only.
 dioInstance..interceptors.add(InterceptorsWrapper(
   onRequest: (RequestOptions options, handler) {
     if (options.uri.toString().contains('<uri_to_cache_here>')) {
-      return handler.next(cacheOptions.copyWith(policy: CachePolicy.forceCache).toRequestOptions());
+      final cacheOptions = CacheOptions.fromExtra(options)!;
+      options.extra = cacheOptions.copyWith(policy: CachePolicy.forceCache).toExtra();
+      return handler.next(options);
     }
 
     return handler.next(options);
