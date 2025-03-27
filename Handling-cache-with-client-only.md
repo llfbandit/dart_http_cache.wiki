@@ -55,6 +55,6 @@ final response = await dio.get('https://www.foo.com');
 // This request will not modify maxStale
 // Response will stale after 1 day and origin server will be called
 final response = await dio.get('https://www.foo.com',
-  options: options.copyWith(maxStale: Nullable(null)).toOptions(),
+  options: options.copyWith(maxStale: Duration.zero).toOptions(),
 );
 ```
